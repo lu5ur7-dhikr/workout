@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تمارين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACY0lEQVR4nO3dQVLCMABAUXHcewtWXkHvxQm8ICtP48IZXOiXYoNEeG8tTkn+pCW1snl8frmD79xf+gCYlzhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0sM5funb69NJP7/d7c9xGP/aDGO4Gf515ae+qwOJHEwyhoNPK79+Vytfe03mGcORcaw/Mn1MNYYuSEniIImDJA6SOEjiIImDJA7S0nsrP2+t2PmezZD5WnRv5S83Lm+8s6mG+vhpxZb2tTo6s645SOIgiYMkDpI4SOIgiYMkDpI4SGd5bmUNG7LzsHKQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB2m6v+fwOOSlD+GTlYMkDpI4SOIgiYMkDpI4SOIgiYN0PI4b37K8YgP+YRw3a1EcRxPb7vYWmHmMmq+lN97M/f8yZL6cVkjiIImDJA6SOEjiIImDNDKO9Z+t7aZMNYZWDtLgONZka9n4MM8YLvoar1Od+vCFLL6aYQzPEgfXwTUHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQXoH5eFQRY9NkCYAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACnElEQVR4nO3dwVHCQABAUXW80wUnW4C+rMAGOVmNVwdGTfxZXeC9MzBh988mkyX6uDscH+C3nv77ALhuAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEieh376+9vLqtfvX0+DjuTGzDOwj7vDccTnrv2Gn8noG7MN7JBTWPmS/e03bMKBdQ1Esn1Am2RuEbo058BagUgERCIgEgGRCIhEQCQCIhEQiYBIVuzG/3gT0ybotdhwKpfuxv/93oIcz8w5BYtOYXam7tOSeXcNRCIgEgGRCIhEQCQCIhEQiYBIBEQiIJKxjzYX9k+ughWIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgknl/D+TZ+DNz/kDKCkQiIBIBkQiIREAkAiIREImASAREIiCSRQHZVbhPm/2ZX/jK0oCWxLh/PVmr5rftVK7YjRfHzdhwKp3CSAREIiASAZEIiERAJAIiERCJgEi2D2iTu5zuel+ac2BnXIHUM8iIgR0SUDlQ9XxjwoFd+m+/f2ft07jqWWiegR0bEDdvxmsgroiASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERPIBmfpTQ0d+81EAAAAASUVORK5CYII=">
+<title>برنامج التمارين</title>
+<style>
+:root{--bg:#0f3d3e;--card:#14504f;--accent:#e9c46a;--text:#f4f1de;--mute:#a9c5c0;--line:#1d6361;--red:#e76f51}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 32px);max-width:560px;margin:0 auto}
+h1{font-size:21px;text-align:center;margin:10px 0 12px;font-weight:600}
+h2{font-size:16px;margin:0 0 8px;color:var(--accent);font-weight:600}
+.box{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.weekhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wk{font-size:40px;font-weight:700;color:var(--accent);line-height:1}
+.wkl{font-size:13px;color:var(--mute)}
+.stepper{display:flex;gap:6px}
+.sbtn{width:44px;height:44px;border-radius:12px;border:1px solid #2a7370;background:transparent;color:var(--text);font-size:22px;font-family:inherit}
+.sbtn:disabled{opacity:.3}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:#0f3d3e;color:var(--mute);font-size:12px;margin:2px 0 0 6px}
+.chips{display:flex;gap:8px;margin-top:12px}
+.chip{flex:1;padding:8px 4px;border-radius:10px;background:#0f3d3e;text-align:center;font-size:13px;color:var(--mute)}
+.chip.ok{color:#0f3d3e;background:var(--accent);font-weight:700}
+.bar{height:10px;background:#0f3d3e;border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:12px 4px;border-radius:12px;background:var(--card);border:2px solid transparent;color:var(--mute);font-size:15px;font-family:inherit}
+.tab.on{border-color:var(--accent);color:var(--text)}
+.ex{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:none}
+.ck{flex:0 0 34px;width:34px;height:34px;border-radius:10px;border:2px solid #2a7370;background:#0f3d3e;color:#0f3d3e;font-size:20px;font-weight:700;font-family:inherit;padding:0}
+.ck.on{background:var(--accent);border-color:var(--accent)}
+.exb{flex:1;min-width:0}
+.exn{font-size:16px;font-weight:600}
+.exe{font-size:12px;color:var(--mute);direction:ltr;text-align:right}
+.rx{font-size:20px;color:var(--accent);margin:4px 0;font-weight:700}
+.note{font-size:13px;color:var(--mute);line-height:1.6}
+.meta{font-size:12px;color:var(--mute);margin-top:2px}
+a.vid{display:inline-block;margin-top:6px;padding:6px 12px;border-radius:10px;background:#0f3d3e;color:var(--accent);text-decoration:none;font-size:13px}
+.btn{width:100%;padding:14px;border-radius:12px;border:none;background:var(--accent);color:#0f3d3e;font-size:16px;font-weight:700;font-family:inherit;margin-top:10px}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid #2a7370;font-weight:400;font-size:14px}
+.btn.warn{background:transparent;color:var(--red);border:1px solid var(--red);font-weight:400;font-size:14px}
+.row{display:flex;gap:8px}.row .btn{margin-top:8px}
+input{flex:1;min-width:0;font-size:22px;padding:12px;border-radius:12px;border:1px solid #2a7370;background:#0f3d3e;color:var(--text);text-align:center;font-family:inherit}
+.entry{display:flex;gap:8px;margin-top:8px}.entry .btn{width:auto;margin:0;padding:12px 18px}
+.big{font-size:30px;text-align:center;font-weight:700}
+.sub{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
+.hist div.h{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+details summary{cursor:pointer;font-size:15px;color:var(--accent);font-weight:600}
+.safe li{font-size:13px;line-height:1.7;color:var(--text)}
+.safe ul{padding:0 18px 0 0;margin:6px 0}
+.lock{border:1px dashed #2a7370;border-radius:12px;padding:12px;font-size:14px;line-height:1.7;color:var(--mute)}
+.ok{color:var(--accent)}
+</style>
+</head>
+<body>
+<h1>برنامج التمارين المنزلي</h1>
+<div id="app"></div>
+<script>
+const V='https://www.youtube.com/watch?v=';
+const B=(a,b,c)=>[a,b,c];
+// bands: أسبوع 1-2 | 3-4 | 5-6  (المرحلة 1)   و   7-8 | 9-10 | 11-12  (المرحلة 2)
+const GB={n:'جسر الأرداف',e:'Glute Bridge',r:45,b:B('2×10','3×12','3×15 (ثبّت ثانيتين فوق)'),v:'PhTDzR0TpZs'};
+const P1D1=[GB,
+ {n:'الكلب-الطائر',e:'Bird Dog',r:45,b:B('2×6 لكل جهة (ثبات 5 ث)','3×8 لكل جهة (ثبات 7 ث)','3×10 لكل جهة (ثبات 10 ث)'),v:'omBMXz-6RaM'},
+ {n:'ضغط على الحائط ثم على سطح مرتفع',e:'Wall → Incline Push-Up',r:60,b:B('2×10 (حائط)','3×12 حائط ثم 2×8 سطح مرتفع','3×10 (سطح مرتفع)'),v:'pbfXVDnAg54',t:'فيديو السطح المرتفع في اليوم ٢.'},
+ {n:'القيام من الكرسي',e:'Sit-to-Stand',r:60,b:B('2×8 (كرسي عالٍ)','3×10','3×12 بكرسي أخفض قليلًا'),v:'qveKmiXEkIQ',t:'ببطء، ٣ ثوانٍ للنزول.'},
+ {n:'رفع السمانة',e:'Standing Calf Raise',r:45,b:B('2×12','3×12','3×15 (ممسك بالحائط)'),v:'aZh9tCFh46o'},
+ {n:'بلانك جانبي على الركبة',e:'Side Plank (knees)',r:45,b:B('2×15 ث لكل جهة','3×20 ث لكل جهة','3×30 ث لكل جهة'),v:'K3I1cfAahjQ'},
+ {n:'رفع الذراعين وأنت منبطح (بدون أوزان)',e:'Prone Y-T-I',r:45,b:B('1×6 لكل حرف','2×6 لكل حرف','2×8 لكل حرف'),v:'aFtzZl4ySMo',t:'الرأس محايد وارفع الذراعين فقط، لا ترفع الصدر.'}];
+const P1D2=[GB,
+ {n:'الحشرة الميتة',e:'Dead Bug',r:45,b:B('2×6 لكل جهة','3×8 لكل جهة','3×10 لكل جهة'),v:'GbSC02oU3To',t:'ببطء. أسفل الظهر ثابت على الأرض.'},
+ {n:'جلوس على الحائط (زاوية خفيفة)',e:'Wall Sit',r:60,b:B('2×20 ث','3×20 ث','3×30 ث'),v:'eb7vLD6V-iU',t:'الركبة بزاوية ١٢٠° تقريبًا فقط، لا تنزل إلى ٩٠°.'},
+ {n:'رفع الرجل جانبًا واقفًا',e:'Standing Hip Abduction',r:45,b:B('2×10 لكل جهة','3×10 لكل جهة','3×12 لكل جهة (ممسك بالحائط)'),v:'l96rtpWwRbs'},
+ {n:'المحارة',e:'Clamshell',r:45,b:B('2×10 لكل جهة','3×12 لكل جهة','3×15 لكل جهة'),v:'1MJC6gyP-ig'},
+ {n:'ضغط على سطح مرتفع',e:'Incline Push-Up',r:60,b:B('2×8 (أو حائط)','3×8','3×10'),v:'Z0bRiVhnO8Q'},
+ {n:'بلانك على الساعدين (من الأسبوع ٥ فقط)',e:'Forearm Plank',r:45,b:B('تجاوزه في هذه الأسابيع','تجاوزه في هذه الأسابيع','3×15-20 ث'),v:'wCBOqf-HrTI',t:'ابدأ به في الأسبوع ٥ فقط لو Bird Dog والبلانك الجانبي سهلين. أول ٤ أسابيع تجاوزه.',skip:[0,1]}];
+const P2D1=[
+ {n:'سكوات بالكيتل بيل على كرسي',e:'Box Goblet Squat',r:'60-75',b:B('2×8 (٤-٦ كجم)','3×8','3×10'),v:'uzjfcTvgpoc',t:'اجلس على الكرسي كل مرة، ولا تنزل تحته.'},
+ {n:'ضغط الكيتل بيل من الأرض',e:'Kettlebell Floor Press',r:60,b:B('2×8 لكل ذراع','3×8 لكل ذراع','3×10 لكل ذراع'),v:'VXEbyLBSVV0',t:'الركبتان مثنيتان والقدمان على الأرض.'},
+ {n:'الكلب-الطائر',e:'Bird Dog',r:45,b:B('3×8 لكل جهة','3×10 لكل جهة','3×10 لكل جهة بثبات 10 ث'),v:'omBMXz-6RaM'},
+ {n:'بلانك جانبي',e:'Side Plank',r:45,b:B('3×30 ث','3×30 ث','3×30 ث (جرّب النسخة الكاملة على القدمين لو سهلة)'),v:'K3I1cfAahjQ'},
+ {n:'رفع السمانة',e:'Standing Calf Raise',r:45,b:B('3×15','3×15','3×15 (أضف ثقل خفيف بيد واحدة)'),v:'aZh9tCFh46o'}];
+const P2D2=[
+ {n:'جسر الأرداف بالكيتل بيل',e:'Kettlebell Glute Bridge',r:60,b:B('3×10 (٤-٦ كجم على الحوض)','3×12','3×12 بوزن أعلى قليلًا (٦-٨ كجم)'),v:'Yao9ShODVZA'},
+ {n:'سحب الكيتل بيل بذراع واحدة (يد حرة على كرسي)',e:'Supported One-Arm Row',r:60,b:B('2×8 لكل ذراع','3×8 لكل ذراع','3×10 لكل ذراع'),v:'swhb4-pmxqY',t:'اسند اليد الحرة على كرسي ثابت، والظهر مستقيم، بدون التفاف.'},
+ {n:'حمل الحقيبة',e:'Suitcase Carry',r:60,b:B('2×20 خطوة لكل جهة','3×20 خطوة لكل جهة','3×30 خطوة لكل جهة'),v:'jKnLY_MXIoA',t:'القامة منتصبة، لا تميل.'},
+ {n:'الحشرة الميتة',e:'Dead Bug',r:45,b:B('3×8 لكل جهة','3×10 لكل جهة','3×10 لكل جهة'),v:'GbSC02oU3To'},
+ {n:'رفع الرجل جانبًا واقفًا',e:'Standing Hip Abduction',r:45,b:B('3×12','3×12','3×12 ثم أضف ثانية ثبات'),v:'l96rtpWwRbs'},
+ {n:'ضغط على سطح مرتفع',e:'Incline Push-Up',r:60,b:B('3×10','3×10','3×12'),v:'Z0bRiVhnO8Q'}];
+const PLAN={1:{1:P1D1,2:P1D2},2:{1:P2D1,2:P2D2}};
+const KEY='workout.v1';
+const nf=new Intl.NumberFormat('ar-EG'),N=x=>nf.format(x);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const phaseOf=w=>w<=6?1:2, bandOf=w=>Math.floor(((w-1)%6)/2);
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{week:1,day:1,p2:false,checks:{},sess:{},steps:{},done:{}};
+['checks','sess','steps','done'].forEach(k=>S[k]=S[k]||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const parse=v=>{v=String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[^0-9]/g,'');return v?parseInt(v,10):0};
+const ck=(w,d,i)=>w+'-'+d+'-'+i;
+function weekDone(w){return (S.sess[w]||[]).length}
+function dayDone(w,d){return (S.sess[w]||[]).some(s=>s.d===d)}
+function go(w){if(w<1||w>12)return;if(w>=7&&!S.p2)return;S.week=w;save();render()}
+function render(){
+  const w=S.week,ph=phaseOf(w),list=PLAN[ph][S.day],band=bandOf(w);
+  const ss=S.sess[w]||[];
+  let h='';
+  h+=`<div class="box"><div class="weekhead"><div><div class="wkl">أنت الآن في الأسبوع</div><div class="wk">${N(w)}<span style="font-size:18px;color:var(--mute)"> / ١٢</span></div><span class="pill">المرحلة ${N(ph)}: ${ph===1?'وزن الجسم':'كيتل بيل'}</span></div>
+  <div class="stepper"><button class="sbtn" id="nx" ${w>=12||(w>=6&&!S.p2)?'disabled':''} aria-label="الأسبوع التالي">›</button><button class="sbtn" id="pv" ${w<=1?'disabled':''} aria-label="الأسبوع السابق">‹</button></div></div>
+  <div class="chips"><div class="chip ${dayDone(w,1)?'ok':''}">اليوم ١ ${dayDone(w,1)?'✓':''}</div><div class="chip ${dayDone(w,2)?'ok':''}">اليوم ٢ ${dayDone(w,2)?'✓':''}</div><div class="chip ${ss.length>=3?'ok':''}">الجلسات ${N(ss.length)}/٣</div></div>
+  <div class="bar"><i style="width:${Math.min(100,ss.length/3*100)}%"></i></div></div>`;
+  h+=`<details class="box safe"><summary>تنبيهات السلامة (اقرأها)</summary>
+  <p class="note" style="margin:8px 0 0">أوقف التمرين فورًا واستشر طبيبًا لو ظهر:</p><ul><li>ألم ينتقل من الظهر إلى الرجل (تحت الركبة)، أو تنميل أو خدر أو ضعف في القدم أو الساق.</li><li>طوارئ فورية: خدر في منطقة العجان، أو صعوبة في التبول أو التحكم في البراز، أو ضعف شديد مفاجئ في الرجل.</li><li>الركبة تخونك أو تفلت أثناء التمرين، أو تورم أو احتباس سوائل بعد التمرين.</li><li>ألم حاد أو أكثر من ٣ من ١٠، أو ألم يزيد بعد التمرين ويبقى أكثر من ٢٤ ساعة.</li></ul>
+  <p class="note" style="margin:6px 0 0">اسخن ٥-٨ دقائق قبل كل جلسة. الألم المقبول: انزعاج خفيف ≤٣ من ١٠ ويزول خلال ٢٤ ساعة، غير هذا قلل التمرين أو ارجع للأسبوع السابق. لا تنتقل للأسبوع التالي إلا لو أنهيت الأسبوع الحالي بدون أعراض. تنفّس طبيعيًا ولا تحبس النفس.</p>
+  <p class="note" style="margin:6px 0 0">ممنوع حتى تسمح لك الأشعة أو الطبيب: Sit-ups وCrunches، Kettlebell swing وDeadlift، الانحناء للأمام بحمل ثقيل، القفز والجري، Lunges العميقة والسكوات تحت ٩٠°، رفع الحمل فوق الرأس.</p></details>`;
+  h+=`<div class="tabs"><button class="tab ${S.day===1?'on':''}" data-d="1">اليوم ١ ${dayDone(w,1)?'✓':''}</button><button class="tab ${S.day===2?'on':''}" data-d="2">اليوم ٢ ${dayDone(w,2)?'✓':''}</button></div>`;
+  h+=`<div class="box"><h2>تمارين اليوم ${N(S.day)} · الأسبوع ${N(w)}</h2><div class="note" style="margin-bottom:4px">الجلسة نحو ${ph===1?'٣٠-٣٥':'٣٥'} دقيقة. ${ph===2?'لا تزد الوزن قبل أن تنجز كل التكرارات بشكل مثالي في أسبوعين متتاليين (٤-٦ كجم). لا Swing ولا Deadlift.':''}</div>`;
+  list.forEach((x,i)=>{
+    const skipped=x.skip&&x.skip.includes(band)&&ph===1;
+    const on=!!S.checks[ck(w,S.day,i)];
+    h+=`<div class="ex"><button class="ck ${on?'on':''}" data-i="${i}" ${skipped?'disabled style="opacity:.3"':''} aria-label="تم">${on?'✓':''}</button><div class="exb"><div class="exn">${x.n}</div><div class="exe">${x.e}</div><div class="rx">${x.b[band]}</div><div class="meta">راحة بين المجموعات: ${N(x.r)} ث</div>${x.t?`<div class="note">${x.t}</div>`:''}<a class="vid" href="${V+x.v}" target="_blank" rel="noopener">▶ فيديو الأداء</a></div></div>`;
+  });
+  h+=`<button class="btn" id="finish">${dayDone(w,S.day)&&false?'':'تم هذا اليوم ✓ (سجّل الجلسة)'}</button>
+  <div class="row"><button class="btn ghost" id="clr">مسح العلامات</button><button class="btn ghost" id="undo">تراجع عن آخر جلسة</button></div></div>`;
+  // steps
+  const td=today(),st=S.steps[td]||0;
+  const days=[];for(let k=0;k<7;k++){const d=new Date();d.setDate(d.getDate()-k);const key=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());days.push([key,S.steps[key]||0])}
+  const avg=Math.round(days.reduce((a,b)=>a+b[1],0)/7);
+  h+=`<div class="box"><h2>المشي اليومي (الهدف ٨٬٠٠٠-١٠٬٠٠٠ خطوة)</h2><div class="big ${st>=8000?'ok':''}">${N(st)}</div><div class="sub">خطوات اليوم ${st>=8000?'✓ تم الهدف':''} · متوسط آخر ٧ أيام: ${N(avg)}</div>
+  <div class="bar"><i style="width:${Math.min(100,st/10000*100)}%"></i></div>
+  <div class="entry"><input id="stin" type="text" inputmode="numeric" placeholder="خطوات اليوم" autocomplete="off"><button class="btn" id="stset">حفظ</button></div>
+  <div class="hist" style="margin-top:8px">${days.slice(1).map(d=>`<div class="h"><span>${d[0]}</span><span>${d[1]?N(d[1]):'-'}</span></div>`).join('')}</div></div>`;
+  // phase 2 gate
+  if(!S.p2){
+    h+=`<div class="box"><h2>المرحلة ٢ (أسابيع ٧-١٢): الكيتل بيل</h2><div class="lock">🔒 مقفلة. متى تنتقل للمرحلة ٢؟ أكملت ٦ أسابيع بانتظام، كل التمارين آخر أسبوع بدون ألم أو أعراض عصبية، والركبة اليمنى ثابتة تمامًا في Sit-to-Stand وWall Sit. غير ذلك كرّر أسبوعي ٥-٦ لحد ما تتحقق. ويفضل عرض البرنامج على أخصائي علاج طبيعي أو جراح عظام قبل المرحلة الثانية.</div><button class="btn ghost" id="unlock">أؤكد الانتقال للمرحلة ٢</button></div>`;
+  } else {
+    h+=`<div class="box"><h2>المرحلة ٢ مفتوحة</h2><div class="note">تقدر ترجع للأسابيع ١-٦ بالأسهم أعلاه في أي وقت.</div><button class="btn warn" id="lockp2">إعادة قفل المرحلة ٢</button></div>`;
+  }
+  if(w>=12)h+=`<div class="box"><div class="note ok">بعد الأسبوع ١٢: راجع التقدم مع أخصائي علاج طبيعي قبل إضافة Hip Hinge بوزن (مثل Romanian deadlift بالكيتل بيل) أو أي Swing، وذلك بعد استقرار الغضروف وتقوية عضلات الركبة.</div></div>`;
+  // history
+  const ws=Object.keys(S.sess).map(Number).filter(k=>S.sess[k].length).sort((a,b)=>b-a);
+  h+=`<div class="box hist"><h2>السجل</h2>${ws.length?ws.map(k=>`<div class="h"><span>الأسبوع ${N(k)} ${S.done[k]?'(اكتمل)':''}</span><span>${N(S.sess[k].length)} جلسات · ${S.sess[k].map(s=>'ي'+N(s.d)+' '+s.date.slice(5)).join('، ')}</span></div>`).join(''):'<div class="sub">لا توجد جلسات مسجلة بعد</div>'}
+  <button class="btn warn" id="finwk" style="margin-top:12px">إنهاء الأسبوع ${N(w)} والانتقال للتالي</button></div>`;
+  document.getElementById('app').innerHTML=h;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const w=S.week;
+  if(t.classList.contains('tab')){S.day=+t.dataset.d;save();render();return}
+  if(t.classList.contains('ck')&&!t.disabled){const k=ck(w,S.day,+t.dataset.i);if(S.checks[k])delete S.checks[k];else S.checks[k]=1;save();render();return}
+  switch(t.id){
+   case 'nx':go(w+1);break;
+   case 'pv':go(w-1);break;
+   case 'finish':{S.sess[w]=S.sess[w]||[];S.sess[w].push({d:S.day,date:today()});Object.keys(S.checks).forEach(k=>{if(k.startsWith(w+'-'+S.day+'-'))delete S.checks[k]});S.day=S.day===1?2:1;save();render();break}
+   case 'clr':Object.keys(S.checks).forEach(k=>{if(k.startsWith(w+'-'+S.day+'-'))delete S.checks[k]});save();render();break;
+   case 'undo':if((S.sess[w]||[]).length&&confirm('التراجع عن آخر جلسة مسجلة في هذا الأسبوع؟')){S.sess[w].pop();save();render()}break;
+   case 'stset':{const n=parse(document.getElementById('stin').value);if(n>0){S.steps[today()]=n;save();render()}break}
+   case 'unlock':if(confirm('هل أكملت ٦ أسابيع بانتظام، بدون ألم أو أعراض عصبية، والركبة اليمنى ثابتة في Sit-to-Stand وWall Sit؟')){S.p2=true;S.week=7;save();render()}break;
+   case 'lockp2':if(confirm('إعادة قفل المرحلة ٢ والرجوع للأسبوع ٦؟')){S.p2=false;if(S.week>6)S.week=6;save();render()}break;
+   case 'finwk':{
+     if(confirm('هل أنهيت الأسبوع '+N(w)+' بدون أعراض أو ألم فوق ٣ من ١٠؟ سيتم الانتقال للأسبوع التالي.')){
+       S.done[w]=1;
+       if(w===6&&!S.p2){save();render();alert('أنهيت المرحلة ١. للانتقال للمرحلة ٢ أكد الشروط من زر "أؤكد الانتقال للمرحلة ٢".');}
+       else if(w<12){S.week=w+1;S.day=1;save();render()}
+       else{save();render();alert('أنهيت الأسبوع ١٢. راجع التقدم مع أخصائي علاج طبيعي قبل أي خطوة جديدة.')}
+     }break}
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
