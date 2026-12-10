@@ -125,7 +125,7 @@ function render(){
   <p class="note" style="margin:6px 0 0">اسخن ٥-٨ دقائق قبل كل جلسة. الألم المقبول: انزعاج خفيف ≤٣ من ١٠ ويزول خلال ٢٤ ساعة، غير هذا قلل التمرين أو ارجع للأسبوع السابق. لا تنتقل للأسبوع التالي إلا لو أنهيت الأسبوع الحالي بدون أعراض. تنفّس طبيعيًا ولا تحبس النفس.</p>
   <p class="note" style="margin:6px 0 0">ممنوع حتى تسمح لك الأشعة أو الطبيب: Sit-ups وCrunches، Kettlebell swing وDeadlift، الانحناء للأمام بحمل ثقيل، القفز والجري، Lunges العميقة والسكوات تحت ٩٠°، رفع الحمل فوق الرأس.</p></details>`;
   h+=`<div class="tabs"><button class="tab ${S.day===1?'on':''}" data-d="1">اليوم ١ ${dayDone(w,1)?'✓':''}</button><button class="tab ${S.day===2?'on':''}" data-d="2">اليوم ٢ ${dayDone(w,2)?'✓':''}</button></div>`;
-  h+=`<div class="box"><h2>تمارين اليوم ${N(S.day)} · الأسبوع ${N(w)}</h2><div class="note" style="margin-bottom:4px">الجلسة نحو ${ph===1?'٣٠-٣٥':'٣٥'} دقيقة. ${ph===2?'لا تزد الوزن قبل أن تنجز كل التكرارات بشكل مثالي في أسبوعين متتاليين (٤-٦ كجم). لا Swing ولا Deadlift.':''}</div>`;
+  h+=`<div class="box"><h2>تمارين اليوم ${N(S.day)} · الأسبوع ${N(w)}</h2><div class="note" style="margin-bottom:4px">الجلسة نحو ${ph===1?'٣٠-٣٥':'٣٥'} دقيقة. ${ph===2?'هذه المرحلة تتم بعد مراجعة الأخصائي لك. لا تزد الوزن قبل أن تنجز كل التكرارات بشكل مثالي في أسبوعين متتاليين (٤-٦ كجم). لا Swing ولا Deadlift.':''}</div>`;
   list.forEach((x,i)=>{
     const skipped=x.skip&&x.skip.includes(band)&&ph===1;
     const on=!!S.checks[ck(w,S.day,i)];
@@ -143,9 +143,9 @@ function render(){
   <div class="hist" style="margin-top:8px">${days.slice(1).map(d=>`<div class="h"><span>${d[0]}</span><span>${d[1]?N(d[1]):'-'}</span></div>`).join('')}</div></div>`;
   // phase 2 gate
   if(!S.p2){
-    h+=`<div class="box"><h2>المرحلة ٢ (أسابيع ٧-١٢): الكيتل بيل</h2><div class="lock">🔒 مقفلة. متى تنتقل للمرحلة ٢؟ أكملت ٦ أسابيع بانتظام، كل التمارين آخر أسبوع بدون ألم أو أعراض عصبية، والركبة اليمنى ثابتة تمامًا في Sit-to-Stand وWall Sit. غير ذلك كرّر أسبوعي ٥-٦ لحد ما تتحقق. ويفضل عرض البرنامج على أخصائي علاج طبيعي أو جراح عظام قبل المرحلة الثانية.</div><button class="btn ghost" id="unlock">أؤكد الانتقال للمرحلة ٢</button></div>`;
+    h+=`<div class="box"><h2>المرحلة ٢ (أسابيع ٧-١٢): الكيتل بيل</h2><div class="lock">🔒 مقفلة. هذا التطبيق أداة متابعة فقط وليس تصريحًا طبيًا. المرحلة ٢ فيها أوزان، وحالتك (انزلاق غضروفي وقطع الرباط الصليبي في الركبة اليمنى) تحتاج أن يراجع أخصائي علاج طبيعي أو جراح عظام تقدمك قبل أي حمل. لا تبدأها بناءً على هذا التطبيق وحده.</div><button class="btn ghost" id="unlock">سجّلت أن الأخصائي راجع تقدمي، افتح عرض المرحلة ٢</button></div>`;
   } else {
-    h+=`<div class="box"><h2>المرحلة ٢ مفتوحة</h2><div class="note">تقدر ترجع للأسابيع ١-٦ بالأسهم أعلاه في أي وقت.</div><button class="btn warn" id="lockp2">إعادة قفل المرحلة ٢</button></div>`;
+    h+=`<div class="box"><h2>عرض المرحلة ٢ مفتوح</h2><div class="note">هذا مجرد تسجيل منك وليس تصريحًا طبيًا. التمارين بأوزان تتبع توجيه الأخصائي. تقدر ترجع للأسابيع ١-٦ بالأسهم أعلاه في أي وقت.</div><button class="btn warn" id="lockp2">إعادة قفل عرض المرحلة ٢</button></div>`;
   }
   if(w>=12)h+=`<div class="box"><div class="note ok">بعد الأسبوع ١٢: راجع التقدم مع أخصائي علاج طبيعي قبل إضافة Hip Hinge بوزن (مثل Romanian deadlift بالكيتل بيل) أو أي Swing، وذلك بعد استقرار الغضروف وتقوية عضلات الركبة.</div></div>`;
   // history
@@ -166,12 +166,12 @@ document.addEventListener('click',e=>{
    case 'clr':Object.keys(S.checks).forEach(k=>{if(k.startsWith(w+'-'+S.day+'-'))delete S.checks[k]});save();render();break;
    case 'undo':if((S.sess[w]||[]).length&&confirm('التراجع عن آخر جلسة مسجلة في هذا الأسبوع؟')){S.sess[w].pop();save();render()}break;
    case 'stset':{const n=parse(document.getElementById('stin').value);if(n>0){S.steps[today()]=n;save();render()}break}
-   case 'unlock':if(confirm('هل أكملت ٦ أسابيع بانتظام، بدون ألم أو أعراض عصبية، والركبة اليمنى ثابتة في Sit-to-Stand وWall Sit؟')){S.p2=true;S.week=7;save();render()}break;
-   case 'lockp2':if(confirm('إعادة قفل المرحلة ٢ والرجوع للأسبوع ٦؟')){S.p2=false;if(S.week>6)S.week=6;save();render()}break;
+   case 'unlock':if(confirm('هذا مجرد تسجيل منك وليس تصريحًا طبيًا. هل راجع أخصائي علاج طبيعي أو جراح عظام تقدمك وأخبرك أنه يمكنك البدء بالأوزان؟')){S.p2=true;S.week=7;save();render()}break;
+   case 'lockp2':if(confirm('إعادة قفل عرض المرحلة ٢ والرجوع للأسبوع ٦؟')){S.p2=false;if(S.week>6)S.week=6;save();render()}break;
    case 'finwk':{
      if(confirm('هل أنهيت الأسبوع '+N(w)+' بدون أعراض أو ألم فوق ٣ من ١٠؟ سيتم الانتقال للأسبوع التالي.')){
        S.done[w]=1;
-       if(w===6&&!S.p2){save();render();alert('أنهيت المرحلة ١. للانتقال للمرحلة ٢ أكد الشروط من زر "أؤكد الانتقال للمرحلة ٢".');}
+       if(w===6&&!S.p2){save();render();alert('أنهيت المرحلة ١. قبل أي أوزان (المرحلة ٢) راجع أخصائي علاج طبيعي أو جراح عظام. التطبيق لا يعطي تصريحًا بالتقدم.');}
        else if(w<12){S.week=w+1;S.day=1;save();render()}
        else{save();render();alert('أنهيت الأسبوع ١٢. راجع التقدم مع أخصائي علاج طبيعي قبل أي خطوة جديدة.')}
      }break}
