@@ -60,11 +60,19 @@ details summary{cursor:pointer;font-size:15px;color:var(--accent);font-weight:60
 .safe ul{padding:0 18px 0 0;margin:6px 0}
 .lock{border:1px dashed #2a7370;border-radius:12px;padding:12px;font-size:14px;line-height:1.7;color:var(--mute)}
 .ok{color:var(--accent)}
+.rt{margin-top:6px;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:6px 12px;font-size:14px;font-family:inherit}
+#tm{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:space-between;gap:10px;background:#0b2e2f;border-top:2px solid var(--accent);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:9}
+#tm.on{display:flex}#tm.end{background:var(--red)}
+#tm .tt{font-size:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;direction:ltr}#tm.end .tt{color:#fff}
+#tm .tn{font-size:13px;color:var(--mute);flex:1}#tm.end .tn{color:#fff}
+#tm button{background:var(--accent);color:#0f3d3e;border:0;border-radius:10px;padding:10px 16px;font-size:15px;font-family:inherit;font-weight:600}
+body{padding-bottom:90px}
 </style>
 </head>
 <body>
 <h1>برنامج التمارين المنزلي</h1>
 <div id="app"></div>
+<div id="tm"><div class="tt" id="tt">0:00</div><div class="tn" id="tn"></div><button id="tx">إيقاف</button></div>
 <script>
 const V='https://www.youtube.com/watch?v=';
 const B=(a,b,c)=>[a,b,c];
@@ -111,25 +119,27 @@ const parse=v=>{v=String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(
 const ck=(w,d,i)=>w+'-'+d+'-'+i;
 function weekDone(w){return (S.sess[w]||[]).length}
 function dayDone(w,d){return (S.sess[w]||[]).some(s=>s.d===d)}
-function go(w){if(w<1||w>12)return;if(w>=7&&!S.p2)return;S.week=w;save();render()}
+const SEQ=w=>w%2?[1,2,1]:[2,1,2];
+function syncDay(){const w=S.week;S.day=SEQ(w)[Math.min((S.sess[w]||[]).length,2)]}
+function go(w){if(w<1||w>12)return;if(w>=7&&!S.p2)return;S.week=w;syncDay();save();render()}
 function render(){
   const w=S.week,ph=phaseOf(w),list=PLAN[ph][S.day],band=bandOf(w);
   const ss=S.sess[w]||[];
   let h='';
   h+=`<div class="box"><div class="weekhead"><div><div class="wkl">أنت الآن في الأسبوع</div><div class="wk">${N(w)}<span style="font-size:18px;color:var(--mute)"> / ١٢</span></div><span class="pill">المرحلة ${N(ph)}: ${ph===1?'وزن الجسم':'كيتل بيل'}</span></div>
   <div class="stepper"><button class="sbtn" id="nx" ${w>=12||(w>=6&&!S.p2)?'disabled':''} aria-label="الأسبوع التالي">›</button><button class="sbtn" id="pv" ${w<=1?'disabled':''} aria-label="الأسبوع السابق">‹</button></div></div>
-  <div class="chips"><div class="chip ${dayDone(w,1)?'ok':''}">اليوم ١ ${dayDone(w,1)?'✓':''}</div><div class="chip ${dayDone(w,2)?'ok':''}">اليوم ٢ ${dayDone(w,2)?'✓':''}</div><div class="chip ${ss.length>=3?'ok':''}">الجلسات ${N(ss.length)}/٣</div></div>
+  <div class="chips">${SEQ(w).map((d,k)=>`<div class="chip ${ss.length>k?'ok':''}" ${ss.length===k?'style="outline:2px solid var(--accent)"':''}>جلسة ${N(k+1)}: يوم ${N(d)} ${ss.length>k?'✓':''}</div>`).join('')}</div>
   <div class="bar"><i style="width:${Math.min(100,ss.length/3*100)}%"></i></div></div>`;
   h+=`<details class="box safe"><summary>تنبيهات السلامة (اقرأها)</summary>
   <p class="note" style="margin:8px 0 0">أوقف التمرين فورًا واستشر طبيبًا لو ظهر:</p><ul><li>ألم ينتقل من الظهر إلى الرجل (تحت الركبة)، أو تنميل أو خدر أو ضعف في القدم أو الساق.</li><li>طوارئ فورية: خدر في منطقة العجان، أو صعوبة في التبول أو التحكم في البراز، أو ضعف شديد مفاجئ في الرجل.</li><li>الركبة تخونك أو تفلت أثناء التمرين، أو تورم أو احتباس سوائل بعد التمرين.</li><li>ألم حاد أو أكثر من ٣ من ١٠، أو ألم يزيد بعد التمرين ويبقى أكثر من ٢٤ ساعة.</li></ul>
   <p class="note" style="margin:6px 0 0">اسخن ٥-٨ دقائق قبل كل جلسة. الألم المقبول: انزعاج خفيف ≤٣ من ١٠ ويزول خلال ٢٤ ساعة، غير هذا قلل التمرين أو ارجع للأسبوع السابق. لا تنتقل للأسبوع التالي إلا لو أنهيت الأسبوع الحالي بدون أعراض. تنفّس طبيعيًا ولا تحبس النفس.</p>
   <p class="note" style="margin:6px 0 0">ممنوع حتى تسمح لك الأشعة أو الطبيب: Sit-ups وCrunches، Kettlebell swing وDeadlift، الانحناء للأمام بحمل ثقيل، القفز والجري، Lunges العميقة والسكوات تحت ٩٠°، رفع الحمل فوق الرأس.</p></details>`;
-  h+=`<div class="tabs"><button class="tab ${S.day===1?'on':''}" data-d="1">اليوم ١ ${dayDone(w,1)?'✓':''}</button><button class="tab ${S.day===2?'on':''}" data-d="2">اليوم ٢ ${dayDone(w,2)?'✓':''}</button></div>`;
+  h+=`<div class="tabs"><button class="tab ${S.day===1?'on':''}" data-d="1">اليوم ١</button><button class="tab ${S.day===2?'on':''}" data-d="2">اليوم ٢</button></div>`;
   h+=`<div class="box"><h2>تمارين اليوم ${N(S.day)} · الأسبوع ${N(w)}</h2><div class="note" style="margin-bottom:4px">الجلسة نحو ${ph===1?'٣٠-٣٥':'٣٥'} دقيقة. ${ph===2?'هذه المرحلة تتم بعد مراجعة الأخصائي لك. لا تزد الوزن قبل أن تنجز كل التكرارات بشكل مثالي في أسبوعين متتاليين (٤-٦ كجم). لا Swing ولا Deadlift.':''}</div>`;
   list.forEach((x,i)=>{
     const skipped=x.skip&&x.skip.includes(band)&&ph===1;
     const on=!!S.checks[ck(w,S.day,i)];
-    h+=`<div class="ex"><button class="ck ${on?'on':''}" data-i="${i}" ${skipped?'disabled style="opacity:.3"':''} aria-label="تم">${on?'✓':''}</button><div class="exb"><div class="exn">${x.n}</div><div class="exe">${x.e}</div><div class="rx">${x.b[band]}</div><div class="meta">راحة بين المجموعات: ${N(x.r)} ث</div>${x.t?`<div class="note">${x.t}</div>`:''}<a class="vid" href="${V+x.v}" target="_blank" rel="noopener">▶ فيديو الأداء</a></div></div>`;
+    h+=`<div class="ex"><button class="ck ${on?'on':''}" data-i="${i}" ${skipped?'disabled style="opacity:.3"':''} aria-label="تم">${on?'✓':''}</button><div class="exb"><div class="exn">${x.n}</div><div class="exe">${x.e}</div><div class="rx">${x.b[band]}</div><div class="meta">راحة بين المجموعات: ${N(x.r)} ث</div><button class="rt" data-s="${x.r}" data-n="${x.n}">⏱ ابدأ مؤقت الراحة</button>${x.t?`<div class="note">${x.t}</div>`:''}<a class="vid" href="${V+x.v}" target="_blank" rel="noopener">▶ فيديو الأداء</a></div></div>`;
   });
   h+=`<button class="btn" id="finish">${dayDone(w,S.day)&&false?'':'تم هذا اليوم ✓ (سجّل الجلسة)'}</button>
   <div class="row"><button class="btn ghost" id="clr">مسح العلامات</button><button class="btn ghost" id="undo">تراجع عن آخر جلسة</button></div></div>`;
@@ -162,23 +172,34 @@ document.addEventListener('click',e=>{
   switch(t.id){
    case 'nx':go(w+1);break;
    case 'pv':go(w-1);break;
-   case 'finish':{S.sess[w]=S.sess[w]||[];S.sess[w].push({d:S.day,date:today()});Object.keys(S.checks).forEach(k=>{if(k.startsWith(w+'-'+S.day+'-'))delete S.checks[k]});S.day=S.day===1?2:1;save();render();break}
+   case 'finish':{S.sess[w]=S.sess[w]||[];S.sess[w].push({d:S.day,date:today()});Object.keys(S.checks).forEach(k=>{if(k.startsWith(w+'-'+S.day+'-'))delete S.checks[k]});syncDay();save();render();break}
    case 'clr':Object.keys(S.checks).forEach(k=>{if(k.startsWith(w+'-'+S.day+'-'))delete S.checks[k]});save();render();break;
-   case 'undo':if((S.sess[w]||[]).length&&confirm('التراجع عن آخر جلسة مسجلة في هذا الأسبوع؟')){S.sess[w].pop();save();render()}break;
+   case 'undo':if((S.sess[w]||[]).length&&confirm('التراجع عن آخر جلسة مسجلة في هذا الأسبوع؟')){S.sess[w].pop();syncDay();save();render()}break;
    case 'stset':{const n=parse(document.getElementById('stin').value);if(n>0){S.steps[today()]=n;save();render()}break}
-   case 'unlock':if(confirm('هذا مجرد تسجيل منك وليس تصريحًا طبيًا. هل راجع أخصائي علاج طبيعي أو جراح عظام تقدمك وأخبرك أنه يمكنك البدء بالأوزان؟')){S.p2=true;S.week=7;save();render()}break;
-   case 'lockp2':if(confirm('إعادة قفل عرض المرحلة ٢ والرجوع للأسبوع ٦؟')){S.p2=false;if(S.week>6)S.week=6;save();render()}break;
+   case 'unlock':if(confirm('هذا مجرد تسجيل منك وليس تصريحًا طبيًا. هل راجع أخصائي علاج طبيعي أو جراح عظام تقدمك وأخبرك أنه يمكنك البدء بالأوزان؟')){S.p2=true;S.week=7;syncDay();save();render()}break;
+   case 'lockp2':if(confirm('إعادة قفل عرض المرحلة ٢ والرجوع للأسبوع ٦؟')){S.p2=false;if(S.week>6)S.week=6;syncDay();save();render()}break;
    case 'finwk':{
      if(confirm('هل أنهيت الأسبوع '+N(w)+' بدون أعراض أو ألم فوق ٣ من ١٠؟ سيتم الانتقال للأسبوع التالي.')){
        S.done[w]=1;
        if(w===6&&!S.p2){save();render();alert('أنهيت المرحلة ١. قبل أي أوزان (المرحلة ٢) راجع أخصائي علاج طبيعي أو جراح عظام. التطبيق لا يعطي تصريحًا بالتقدم.');}
-       else if(w<12){S.week=w+1;S.day=1;save();render()}
+       else if(w<12){S.week=w+1;syncDay();save();render()}
        else{save();render();alert('أنهيت الأسبوع ١٢. راجع التقدم مع أخصائي علاج طبيعي قبل أي خطوة جديدة.')}
      }break}
   }
 });
+
+let AC=null,TM=null,TI=null;
+function beepOnce(f,d,at){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.9,at+0.02);g.gain.exponentialRampToValueAtTime(0.0001,at+d);o.start(at);o.stop(at+d+0.05)}
+function beeps(){try{if(!AC)return;const t=AC.currentTime+0.05;for(let i=0;i<4;i++)beepOnce(i==3?1175:880,0.25,t+i*0.45);if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}catch(e){}}
+function tmShow(){const b=document.getElementById('tm');if(!TM){b.className='';return}const r=Math.max(0,Math.ceil((TM.end-Date.now())/1000));document.getElementById('tt').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');document.getElementById('tn').textContent=TM.done?'انتهت الراحة: '+TM.n:'راحة: '+TM.n;b.className=TM.done?'on end':'on';document.getElementById('tx').textContent=TM.done?'تم':'إيقاف'}
+function tmTick(){if(!TM)return;if(!TM.done&&Date.now()>=TM.end){TM.done=true;beeps()}tmShow()}
+function tmStart(sec,n){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();g.gain.value=0.0001;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.02)}catch(e){}
+  TM={end:Date.now()+sec*1000,n:n,done:false};clearInterval(TI);TI=setInterval(tmTick,250);tmShow()}
+function tmStop(){TM=null;clearInterval(TI);tmShow()}
+document.addEventListener('click',e=>{const r=e.target.closest('.rt');if(r){tmStart(+r.dataset.s,r.dataset.n);return}if(e.target.closest('#tx'))tmStop()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC&&AC.state!=='running')AC.resume();tmTick()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
-render();
+syncDay();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
