@@ -153,11 +153,11 @@ function render(){
   <div class="hist" style="margin-top:8px">${days.slice(1).map(d=>`<div class="h"><span>${d[0]}</span><span>${d[1]?N(d[1]):'-'}</span></div>`).join('')}</div></div>`;
   // phase 2 gate
   if(!S.p2){
-    h+=`<div class="box"><h2>المرحلة ٢ (أسابيع ٧-١٢): الكيتل بيل</h2><div class="lock">🔒 مقفلة. هذا التطبيق أداة متابعة فقط وليس تصريحًا طبيًا. المرحلة ٢ فيها أوزان، وحالتك (انزلاق غضروفي وقطع الرباط الصليبي في الركبة اليمنى) تحتاج أن يراجع أخصائي علاج طبيعي أو جراح عظام تقدمك قبل أي حمل. لا تبدأها بناءً على هذا التطبيق وحده.</div><button class="btn ghost" id="unlock">سجّلت أن الأخصائي راجع تقدمي، افتح عرض المرحلة ٢</button></div>`;
+    h+=`<div class="box"><h2>المرحلة ٢ (أسابيع ٧-١٢): الكيتل بيل</h2><div class="lock">قبل البدء بتمارين الأوزان، خذ موافقة الأخصائي المعالج واتبع توجيهاته. هذا التطبيق للتسجيل وليس تصريحًا طبيًا.</div><button class="btn ghost" id="unlock">سجّلت أن الأخصائي راجع تقدمي، افتح عرض المرحلة ٢</button></div>`;
   } else {
     h+=`<div class="box"><h2>عرض المرحلة ٢ مفتوح</h2><div class="note">هذا مجرد تسجيل منك وليس تصريحًا طبيًا. التمارين بأوزان تتبع توجيه الأخصائي. تقدر ترجع للأسابيع ١-٦ بالأسهم أعلاه في أي وقت.</div><button class="btn warn" id="lockp2">إعادة قفل عرض المرحلة ٢</button></div>`;
   }
-  if(w>=12)h+=`<div class="box"><div class="note ok">بعد الأسبوع ١٢: راجع التقدم مع أخصائي علاج طبيعي قبل إضافة Hip Hinge بوزن (مثل Romanian deadlift بالكيتل بيل) أو أي Swing، وذلك بعد استقرار الغضروف وتقوية عضلات الركبة.</div></div>`;
+  if(w>=12)h+=`<div class="box"><div class="note ok">في المرحلة ٢، لا تبدأ تمارين الأوزان إلا بعد موافقة الأخصائي المعالج، واتبع توجيهاته.</div></div>`;
   // history
   const ws=Object.keys(S.sess).map(Number).filter(k=>S.sess[k].length).sort((a,b)=>b-a);
   h+=`<div class="box hist"><h2>السجل</h2>${ws.length?ws.map(k=>`<div class="h"><span>الأسبوع ${N(k)} ${S.done[k]?'(اكتمل)':''}</span><span>${N(S.sess[k].length)} جلسات · ${S.sess[k].map(s=>'ي'+N(s.d)+' '+s.date.slice(5)).join('، ')}</span></div>`).join(''):'<div class="sub">لا توجد جلسات مسجلة بعد</div>'}
